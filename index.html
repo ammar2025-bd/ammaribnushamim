@@ -93,8 +93,8 @@
       width: min(460px, 65vw);
       height: min(360px, 50vw);
       pointer-events: none;
-      z-index: 1;
-      opacity: 0.9;
+      z-index: 0;
+      opacity: 0.45;
     }
 
     @keyframes signal-line-flow {
@@ -330,6 +330,8 @@
 
     /* General sections */
     section {
+      position: relative;
+      z-index: 2;
       padding: 82px 0;
     }
 
@@ -386,6 +388,7 @@
 
     .portrait-card {
       position: relative;
+      z-index: 3;
       padding: 10px;
       border-radius: 22px;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.3));
@@ -510,70 +513,74 @@
       text-align: center;
     }
 
-    .journey-box h3 {
-      font-size: 1.55rem;
-      margin-bottom: 12px;
-      color: var(--text);
+    /* Highlights Strip & Achievement Lists */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
-    .journey-box p {
-      color: #cbd5e1;
-    }
-
-    /* Contact */
-    .contact {
-      text-align: center;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 25px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      padding: 11px 22px;
+    .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-
-    .contact-link:hover {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #04101c;
-      border-color: transparent;
-    }
-
-    /* Footer */
-    footer {
-      background: #050811;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
+      border-radius: 14px;
+      padding: 20px 16px;
       text-align: center;
-      padding: 25px 0;
-      font-size: 0.85rem;
+      backdrop-filter: blur(12px);
     }
 
-    footer span {
+    .stat-box .stat-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .ach-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .ach-list li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .ach-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
       color: var(--accent);
     }
 
-    /* Responsive design */
+    .ach-list li strong {
+      color: #f8fafc;
+    }
+
     @media (max-width: 850px) {
-      .hero-grid {
-        grid-template-columns: 1fr 0.85fr;
-        gap: 35px;
-      }
-      .interest-grid,
-      .card-grid {
+      .stats-strip {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-strip {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -678,6 +685,7 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#interests">Interests</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#research">Research</a></li>
@@ -694,17 +702,16 @@
       <div class="container hero-grid">
 
         <div class="hero-content">
-          <p class="eyebrow">Academic Portfolio</p>
+          <p class="eyebrow">Grade 11 · Notre Dame College · Aspiring Researcher</p>
 
           <h1>Ammar Ibnu Shamim</h1>
 
-          <h2>Exploring Science, Technology & Innovation.</h2>
+          <h2>Physics, Mathematics, Computer Science &amp; AI Enthusiast.</h2>
 
           <p class="hero-description">
-            An aspiring researcher with interests in mathematics,
-            physics, computer science, and artificial intelligence.
-            Curious about ideas, driven by learning, and motivated
-            to explore new possibilities.
+            National &amp; international Olympiad achiever, Dhaka Education Board SSC 2026
+            overall 2nd (GPA 5.00, University Laboratory School &amp; College), Marks Active
+            School Genius National Champion, and International Coding Olympiad Bronze Medalist.
           </p>
 
           <div class="hero-buttons">
@@ -761,12 +768,46 @@
 
           <div class="about-text-block">
             <p>
-              Welcome to my academic portfolio. I am a student
-              interested in understanding the world through science,
-              mathematics, and technology. I enjoy exploring challenging
-              ideas, learning new skills, and participating in academic
-              activities. This website documents my educational journey,
-              achievements, interests, and projects.
+              What governs the laws of nature—and how can mathematical structure and intelligent computation help us decode them? I am a Grade 11 student at <strong>Notre Dame College, Bangladesh</strong>, and an aspiring researcher driven by mathematics, physics, computer science, and artificial intelligence. My academic track record includes achieving a GPA of 5.00 and securing overall <strong>2nd position in the Dhaka Education Board (SSC 2026)</strong>, as well as placing first nationwide among roughly 100,000 participants in <em>Marks Active School Genius</em> (powered by 10 Minute School) with a BDT 150,000 scholarship. Beyond examinations, I learn through rigorous problem solving, theoretical study, coding, and experimentation—reflected across national and international Olympiads, with the long-term goal of pursuing Computer Science at a leading international university and advancing research in AI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Academic Foundation</p>
+          <h2>Education</h2>
+          <p>
+            Higher secondary studies at Notre Dame College, Bangladesh, grounded in a GPA 5.00 SSC 2026 record (overall 2nd in Dhaka Education Board), Olympiad training, and independent scientific inquiry.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="content-card">
+            <span class="card-tag">Grade 11 · Current</span>
+            <h3>Notre Dame College, Bangladesh</h3>
+            <p>
+              Higher Secondary Certificate (HSC) track focusing on mathematics, physics, computer science, and research-oriented problem solving.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <span class="card-tag">SSC 2026</span>
+            <h3>University Laboratory School &amp; College</h3>
+            <p>
+              Completed Secondary School Certificate (SSC 2026) with GPA 5.00, securing overall 2nd position in the Dhaka Education Board.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <span class="card-tag">Research &amp; Olympiads</span>
+            <h3>Independent &amp; Olympiad Inquiry</h3>
+            <p>
+              Complementary training through BdPhO, national STEM competitions, coding, and early exploration in artificial intelligence.
             </p>
           </div>
         </div>
@@ -826,33 +867,60 @@
           </p>
         </div>
 
+        <!-- Quick Highlights Strip -->
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-num">National #1</div>
+            <div class="stat-label">Among 1 Lakh Participants</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Rank 12</div>
+            <div class="stat-label">BdAIO National Round</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">HM & Camper</div>
+            <div class="stat-label">BdPhO National Round</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">10+ Events</div>
+            <div class="stat-label">Olympiads & Scholarships</div>
+          </div>
+        </div>
+
         <div class="card-grid">
 
           <div class="content-card">
-            <span class="card-tag">Olympiads</span>
-            <h3>Olympiad Participation</h3>
-            <p>
-              A record of participation and achievements in
-              mathematics, physics, and other academic competitions.
-            </p>
+            <span class="card-tag">National & Global</span>
+            <h3>Major Honors & Essays</h3>
+            <ul class="ach-list">
+              <li><strong>International Coding Olympiad (28 Nov 2026):</strong> Bronze Medal in Computer Science.</li>
+              <li><strong>Marks Active School Genius:</strong> National Champion (Senior Category) among 1 lakh participants.</li>
+              <li><strong>Immerse Education Essay:</strong> Merit Scholarship Winner.</li>
+              <li><strong>IYMC:</strong> Preliminary Winner (International Youth Math Challenge).</li>
+              <li><strong>ILO:</strong> Preliminary Winner (International Linguistics Olympiad).</li>
+            </ul>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Recognition</span>
-            <h3>Awards & Certificates</h3>
-            <p>
-              Selected awards, recognitions, and certificates
-              earned through academic activities.
-            </p>
+            <span class="card-tag">Physics, AI & CS</span>
+            <h3>STEM & Tech Olympiads</h3>
+            <ul class="ach-list">
+              <li><strong>BdPhO:</strong> Regional Winner (3×), National Honorable Mention & National Camper.</li>
+              <li><strong>BdAIO:</strong> Regional Winner, National Participant (Rank 12).</li>
+              <li><strong>NHSPC:</strong> Regional Winner (2nd), National Participant.</li>
+              <li><strong>BdRO:</strong> Selection Winner.</li>
+            </ul>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Education</span>
-            <h3>Academic Milestones</h3>
-            <p>
-              Important milestones from my school and college
-              education.
-            </p>
+            <span class="card-tag">Math & Sciences</span>
+            <h3>Core Science Olympiads</h3>
+            <ul class="ach-list">
+              <li><strong>BdMO:</strong> Regional Winner (1st RU twice, 2nd RU once), National Participant.</li>
+              <li><strong>BdBO:</strong> Regional Winner (1st RU twice), National Participant.</li>
+              <li><strong>BdJSO:</strong> Regional Winner, National Participant.</li>
+              <li><strong>BdWLO (Wildlife):</strong> Regional Champion, National Participant.</li>
+            </ul>
           </div>
 
         </div>
@@ -866,37 +934,33 @@
           <p class="eyebrow">Ideas & Exploration</p>
           <h2>Research & Writing</h2>
           <p>
-            Essays, independent explorations, and research-oriented
-            learning activities.
+            Essays, ongoing technical explorations, and creative writing.
           </p>
         </div>
 
         <div class="card-grid">
 
           <div class="content-card">
-            <span class="card-tag">Writing</span>
-            <h3>Academic Essays</h3>
+            <span class="card-tag">Scholarship Essay</span>
+            <h3>Immerse Education Essay</h3>
             <p>
-              A collection of essays and analytical writing
-              on scientific and technological topics.
+              Awarded a <strong>30% scholarship</strong> for the essay: <em>"To what extent will artificial intelligence reshape human employment rather than replace it?"</em>—examining labour market transformation, generative AI exposure, and human–AI dynamics.
             </p>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Exploration</span>
-            <h3>Research Projects</h3>
+            <span class="card-tag">Ongoing Research</span>
+            <h3>Arduino, ML &amp; Robotics</h3>
             <p>
-              Independent projects and investigations as
-              they develop.
+              Actively exploring hands-on projects with <strong>Arduino Uno</strong>, <strong>Machine Learning</strong> models, and robotics systems to bridge hardware experimentation with intelligent computation.
             </p>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Learning</span>
-            <h3>Scientific Interests</h3>
+            <span class="card-tag">Creative Writing</span>
+            <h3>Novel &amp; Fiction</h3>
             <p>
-              Questions, concepts, and topics I am exploring
-              through continued study.
+              Authoring an original novel alongside scientific studies—bringing narrative depth, worldbuilding, and human perspective into my writing portfolio.
             </p>
           </div>
 
