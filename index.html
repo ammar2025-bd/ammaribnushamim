@@ -93,8 +93,8 @@
       width: min(460px, 65vw);
       height: min(360px, 50vw);
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.45;
+      z-index: 1;
+      opacity: 0.9;
     }
 
     @keyframes signal-line-flow {
@@ -247,6 +247,14 @@
       margin-bottom: 18px;
     }
 
+    .eyebrow-gradient {
+      display: inline-block;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .hero h1 {
       font-size: clamp(2.5rem, 5vw, 4.3rem);
       line-height: 1.08;
@@ -270,6 +278,38 @@
       color: var(--muted);
       font-size: 1rem;
       margin-bottom: 30px;
+    }
+
+    /* Glowing light-gold blended with bluish accent for key honors in Hero */
+    .honor-glow {
+      display: inline;
+      font-weight: 600;
+      background: linear-gradient(90deg, #fef08a 0%, #fde68a 48%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(253, 224, 71, 0.35), 0 0 28px rgba(56, 189, 248, 0.25);
+      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.28));
+    }
+
+    /* Full glowing gold for champions, medals, and board rank */
+    .honor-gold {
+      display: inline;
+      font-weight: 600;
+      background: linear-gradient(90deg, #fef9c3 0%, #facc15 55%, #fde047 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.45));
+    }
+
+    /* Glowing blue highlight for key About mentions */
+    .about-glow-blue {
+      display: inline;
+      font-weight: 600;
+      color: #7dd3fc;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.65), 0 0 28px rgba(56, 189, 248, 0.35);
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
     }
 
     .hero-buttons {
@@ -330,8 +370,6 @@
 
     /* General sections */
     section {
-      position: relative;
-      z-index: 2;
       padding: 82px 0;
     }
 
@@ -388,7 +426,6 @@
 
     .portrait-card {
       position: relative;
-      z-index: 3;
       padding: 10px;
       border-radius: 22px;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.3));
@@ -572,6 +609,30 @@
       color: #f8fafc;
     }
 
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .contact-link {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--accent);
+    }
+
     @media (max-width: 850px) {
       .stats-strip {
         grid-template-columns: repeat(2, 1fr);
@@ -702,16 +763,17 @@
       <div class="container hero-grid">
 
         <div class="hero-content">
-          <p class="eyebrow">Grade 11 · Notre Dame College · Aspiring Researcher</p>
+          <p class="eyebrow"><span class="eyebrow-gradient">Aspiring Researcher</span></p>
 
           <h1>Ammar Ibnu Shamim</h1>
 
-          <h2>Physics, Mathematics, Computer Science &amp; AI Enthusiast.</h2>
+          <h2>Exploring Mathematics, Physics, Computer Science &amp; Artificial Intelligence.</h2>
 
           <p class="hero-description">
-            National &amp; international Olympiad achiever, Dhaka Education Board SSC 2026
-            overall 2nd (GPA 5.00, University Laboratory School &amp; College), Marks Active
-            School Genius National Champion, and International Coding Olympiad Bronze Medalist.
+            Student at Notre Dame College, Bangladesh, and multi-Olympiad competitor. Recognized as
+            <span class="honor-glow">SSC '26 overall</span> <span class="honor-gold">Dhaka Education Board, 2nd</span> (GPA 5.00, University Laboratory School &amp; College),
+            <span class="honor-glow">Marks Active School Genius</span> <span class="honor-gold">National Champion</span>, and
+            <span class="honor-glow">International Coding Olympiad</span> <span class="honor-gold">Bronze Medalist</span>.
           </p>
 
           <div class="hero-buttons">
@@ -768,7 +830,7 @@
 
           <div class="about-text-block">
             <p>
-              What governs the laws of nature—and how can mathematical structure and intelligent computation help us decode them? I am a Grade 11 student at <strong>Notre Dame College, Bangladesh</strong>, and an aspiring researcher driven by mathematics, physics, computer science, and artificial intelligence. My academic track record includes achieving a GPA of 5.00 and securing overall <strong>2nd position in the Dhaka Education Board (SSC 2026)</strong>, as well as placing first nationwide among roughly 100,000 participants in <em>Marks Active School Genius</em> (powered by 10 Minute School) with a BDT 150,000 scholarship. Beyond examinations, I learn through rigorous problem solving, theoretical study, coding, and experimentation—reflected across national and international Olympiads, with the long-term goal of pursuing Computer Science at a leading international university and advancing research in AI.
+              What governs the laws of nature—and how can mathematical structure and intelligent computation help us decode them? I am a Grade 11 student at <strong class="about-glow-blue">Notre Dame College, Bangladesh</strong>, and an aspiring researcher driven by mathematics, physics, computer science, and artificial intelligence. My academic track record includes achieving a GPA of 5.00 and securing overall <strong class="about-glow-blue">2nd position in the Dhaka Education Board (SSC 2026)</strong>, as well as placing first nationwide among roughly 100,000 participants in <em>Marks Active School Genius</em> (powered by 10 Minute School) with a BDT 150,000 scholarship. Beyond examinations, I learn through rigorous problem solving, theoretical study, coding, and experimentation—reflected across national and international Olympiads, with the long-term goal of pursuing Computer Science at a leading international university and advancing research in AI.
             </p>
           </div>
         </div>
@@ -799,7 +861,7 @@
             <span class="card-tag">SSC 2026</span>
             <h3>University Laboratory School &amp; College</h3>
             <p>
-              Completed Secondary School Certificate (SSC 2026) with GPA 5.00, securing overall 2nd position in the Dhaka Education Board.
+              Completed Secondary School Certificate (SSC 2026) with GPA 5.00, securing overall 2nd position in the Dhaka Education Board, and awarded the Government Talentpool Scholarship.
             </p>
           </div>
 
@@ -882,8 +944,8 @@
             <div class="stat-label">BdPhO National Round</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">10+ Events</div>
-            <div class="stat-label">Olympiads & Scholarships</div>
+            <div class="stat-num">25+ Events</div>
+            <div class="stat-label">Olympiads, Competitions &amp; Scholarships</div>
           </div>
         </div>
 
@@ -893,7 +955,6 @@
             <span class="card-tag">National & Global</span>
             <h3>Major Honors & Essays</h3>
             <ul class="ach-list">
-              <li><strong>International Coding Olympiad (28 Nov 2026):</strong> Bronze Medal in Computer Science.</li>
               <li><strong>Marks Active School Genius:</strong> National Champion (Senior Category) among 1 lakh participants.</li>
               <li><strong>Immerse Education Essay:</strong> Merit Scholarship Winner.</li>
               <li><strong>IYMC:</strong> Preliminary Winner (International Youth Math Challenge).</li>
@@ -934,33 +995,37 @@
           <p class="eyebrow">Ideas & Exploration</p>
           <h2>Research & Writing</h2>
           <p>
-            Essays, ongoing technical explorations, and creative writing.
+            Essays, independent explorations, and research-oriented
+            learning activities.
           </p>
         </div>
 
         <div class="card-grid">
 
           <div class="content-card">
-            <span class="card-tag">Scholarship Essay</span>
-            <h3>Immerse Education Essay</h3>
+            <span class="card-tag">Writing</span>
+            <h3>Academic Essays</h3>
             <p>
-              Awarded a <strong>30% scholarship</strong> for the essay: <em>"To what extent will artificial intelligence reshape human employment rather than replace it?"</em>—examining labour market transformation, generative AI exposure, and human–AI dynamics.
+              A collection of essays and analytical writing
+              on scientific and technological topics.
             </p>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Ongoing Research</span>
-            <h3>Arduino, ML &amp; Robotics</h3>
+            <span class="card-tag">Exploration</span>
+            <h3>Research Projects</h3>
             <p>
-              Actively exploring hands-on projects with <strong>Arduino Uno</strong>, <strong>Machine Learning</strong> models, and robotics systems to bridge hardware experimentation with intelligent computation.
+              Independent projects and investigations as
+              they develop.
             </p>
           </div>
 
           <div class="content-card">
-            <span class="card-tag">Creative Writing</span>
-            <h3>Novel &amp; Fiction</h3>
+            <span class="card-tag">Learning</span>
+            <h3>Scientific Interests</h3>
             <p>
-              Authoring an original novel alongside scientific studies—bringing narrative depth, worldbuilding, and human perspective into my writing portfolio.
+              Questions, concepts, and topics I am exploring
+              through continued study.
             </p>
           </div>
 
@@ -1033,15 +1098,17 @@
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Get Connected</p>
-          <h2>Contact & Profiles</h2>
+          <h2>Contact &amp; Profiles</h2>
           <p>
-            Explore my coding work and academic journey.
+            Feel free to reach out to me for any educational and academic discussions, research collaborations, or Olympiad exchange.
           </p>
         </div>
 
         <div class="contact-links">
-          <a href="#contact" class="contact-link">GitHub</a>
-          <a href="#contact" class="contact-link">Email</a>
+          <a href="https://github.com/ammar2025-bd" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/ammar-ibnu-shamim/" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
+          <a href="https://www.kaggle.com/ammarshamim" target="_blank" rel="noopener noreferrer" class="contact-link">Kaggle</a>
+          <a href="https://independent.academia.edu/AMMARSHAMIM2" target="_blank" rel="noopener noreferrer" class="contact-link">Academia</a>
         </div>
       </div>
     </section>
